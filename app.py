@@ -74,10 +74,10 @@ if prompt:
                 )
 
             except Exception:
-    import traceback
-    print("GEMINI API ERROR:")
-    traceback.print_exc()
-    st.error("AI request విఫలమైంది. Logs చూడండి.")
+                import traceback
+                print("GEMINI API ERROR:")
+                traceback.print_exc()
+                st.error("AI request విఫలమైంది. Logs చూడండి.")
 if st.button("కొత్త Chat ప్రారంభించు"):
     st.session_state.messages = []
     st.rerun()
