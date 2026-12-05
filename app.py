@@ -54,20 +54,28 @@ if prompt:
             "parts": [{"text": message["content"]}]
         })
 
-    with st.chat_message("assistant"):
-        with st.spinner("AI ఆలోచిస్తోంది..."):
+    
+        with st.chat_message("assistant"):
             try:
-                response = client.models.generate_content(
+                stream = client.models.generate_content_stream(
                     model=MODEL_NAME,
                     contents=history,
                     config=types.GenerateContentConfig(
                         system_instruction=SYSTEM_PROMPT,
-                        max_output_tokens=1500
+                        max_output_tokens=700
                     )
                 )
 
-                answer = response.text or "సమాధానం రాలేదు."
-                st.markdown(answer)
+                answer = st.write_stream(
+                    chunk.text for chunk in stream if chunk.text
+                )
+
+                st.session_state.messages.append(
+                    {"role": "assistant", "content": answer}
+                )
+
+            except Exception as e:
+                st.error(f"AI Error: {e}")
 
                 st.session_state.messages.append(
                     {"role": "assistant", "content": answer}
