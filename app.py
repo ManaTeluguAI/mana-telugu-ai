@@ -27,7 +27,7 @@ If the user speaks English, reply in English.
 Never invent facts.
 """
 
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.8-flash"
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
